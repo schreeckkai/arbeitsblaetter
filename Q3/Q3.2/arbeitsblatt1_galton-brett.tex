@@ -1,0 +1,114 @@
+% Arbeitsblatt 1: Direkt am Galton-Brett (Bernoulli-Ketten, Q3.2)
+% Kompiliert mit pdflatex (Overleaf: Standardcompiler).
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.1cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\newcommand{\luecke}[1][2.0cm]{\rule[-3pt]{#1}{0.5pt}}
+\newcommand{\aufgabe}[1]{\vspace{1.1em}\noindent\textbf{#1}\par\vspace{0.25em}}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Direkt am Galton-Brett: Wege, Gewichte, Fächer}\\[0.3em]
+  {\small Arbeitsblatt 1 \(\cdot\) Bernoulli-Ketten (Q3.2)}
+\end{center}
+
+\vspace{0.4em}
+\noindent\rule{\linewidth}{0.6pt}\\[0.5em]
+Name: \luecke[4.5cm] \hspace{2.5em} Datum: \luecke[3.5cm]
+\vspace{0.3em}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Merkkasten}\\[0.2em]
+$\cdot$ Das Galton-Brett hat $n$ Reihen. An jedem Nagel f\"allt die Kugel mit Anteil $p$ nach rechts (Treffer) und mit Anteil $1-p$ nach links (Niete).\\
+$\cdot$ Die Kugel landet in einem \emph{Fach}. Das Fach $k$ z\"ahlt die Treffer. $X$ = Anzahl der Treffer.\\
+$\cdot$ \textbf{Formel von Bernoulli:} \quad $P(X=k)=\binom{n}{k}\cdot p^{k}\cdot(1-p)^{n-k}$\\
+\phantom{$\cdot$} Der Binomialkoeffizient $\binom{n}{k}$ \emph{z\"ahlt} die Wege ins Fach $k$, der Rest $p^{k}\cdot(1-p)^{n-k}$ ist das \emph{Gewicht} eines einzelnen Pfades.\\
+$\cdot$ GTR: $\binom{n}{k}$ hei\ss t dort \texttt{nCr k} (zum Beispiel \texttt{4 nCr 2}).}}
+
+\aufgabe{Aufgabe 1: Das Brett ablesen}
+Ein Galton-Brett hat vier Reihen. An jedem Nagel f\"allt die Kugel mit Wahrscheinlichkeit 0,7 nach rechts und mit Wahrscheinlichkeit 0,3 nach links.
+
+Vervollst\"andige: Das Brett hat $n=\luecke$ Reihen. Die Trefferwahrscheinlichkeit ist $p=\luecke$. $X$ z\"ahlt die \luecke[2.8cm]. Die Kugel kann in den F\"achern \luecke[1.4cm], 1, 2, 3 und \luecke[1.4cm] landen. Insgesamt gibt es \luecke[1.4cm] F\"acher.
+
+\aufgabe{Aufgabe 2: Pfade z\"ahlen am M\"unz-Brett}
+Ein symmetrisches Brett: vier Reihen, $p=0{,}5$. Gesucht ist Fach 2 (\glqq genau zwei Treffer\grqq).
+
+a) In Fach 2 f\"uhren sechs Pfade. Zwei sind schon notiert, vervollst\"andige die restlichen vier:\\
+SSNN, \quad SNSN, \quad \luecke[2.2cm], \quad \luecke[2.2cm], \quad \luecke[2.2cm], \quad \luecke[2.2cm]
+
+b) Jeder einzelne Pfad wiegt $0{,}5^{4}=\luecke[1.4cm]$ (bei jedem der vier N\"agel je halb rechts, halb links).
+
+c) Vervollst\"andige die Rechnung: \quad $P(X=2)=\luecke[1.4cm]\cdot\luecke[1.4cm]=6/16=\luecke[1.4cm]$
+
+\aufgabe{Aufgabe 3: Die Randf\"acher am selben Brett}
+a) Ins Fach 0 f\"uhrt genau ein Pfad: NNNN. Vervollst\"andige: \quad $P(X=0)=\luecke[1.4cm]\cdot 0{,}5^{4}=\luecke[1.4cm]$
+
+b) Ins Fach 4 f\"uhrt ebenfalls genau ein Pfad: \luecke[1.6cm]. \quad $P(X=4)=\luecke[1.4cm]$
+
+c) Vergleiche die beiden Werte und erkl\"are, warum sie gleich sind: Was stimmt an diesem Brett besonders (denk an $p$)?
+
+\aufgabe{Aufgabe 4: $p$ \"andern: Der Zufall dreht, das Z\"ahlen bleibt}
+Jetzt wird dasselbe Brett schr\"ag gestellt: immer noch vier Reihen, aber $p=0{,}7$ (Freiwurf-Brett). Wieder Fach 2. F\"ulle die Tabelle aus:
+
+\begin{tabular}{|l|c|c|}
+\hline
+ & M\"unz-Brett ($p=0{,}5$) & Freiwurf-Brett ($p=0{,}7$)\\
+\hline
+ Wege ins Fach 2 & 6 & \luecke[1.6cm]\\
+\hline
+ Gewicht eines Pfades & $0{,}5^{4}=0{,}0625$ & $0{,}7^{2}\cdot 0{,}3^{2}=\luecke[1.8cm]$\\
+\hline
+ $P(X=2)$ & 0,375 & \luecke[1.6cm]\\
+\hline
+\end{tabular}
+
+\vspace{0.5em}
+Vervollst\"andige den Merksatz: Das Z\"ahlen der Wege h\"angt nur von \luecke[1.2cm] und \luecke[1.2cm] ab, nicht von \luecke[1.2cm]. Beim $p$-Wechsel bleibt der \luecke[2.2cm] gleich, nur die \luecke[2.2cm] drehen sich mit.
+
+\aufgabe{Aufgabe 5: $n$ \"andern: Das Brett wird l\"anger}
+Ein symmetrisches Brett mit sechs Reihen ($p=0{,}5$). Gesucht: Fach 2.
+
+a) Ein Pfad ist SSNNNN. Notiere noch zwei weitere Pfade nach Fach 2:\\
+SSNNNN, \quad \luecke[2.2cm], \quad \luecke[2.2cm]
+
+b) Alle Pfade aufschreiben wird lang. Der GTR z\"ahlt schneller: \quad \texttt{6 nCr 2} $=\luecke[1.4cm]$
+
+c) Vervollst\"andige: \quad $P(X=2)=\luecke[1.4cm]\cdot 0{,}5^{6}=15/64\approx\luecke[1.4cm]$
+
+d) Erkl\"are in einem Satz, warum f\"ur dieses Brett niemand mehr alle Pfade auflisten m\"ochte, obwohl es noch ginge.
+
+\aufgabe{Aufgabe 6: R\"uckw\"arts: Welches Brett steckt hinter dem Term?}
+\textbf{Beispiel:} $6\cdot 0{,}6^{2}\cdot 0{,}4^{4}$ geh\"ort zu einem Brett mit $n=6$, $p=0{,}6$, Fach 2 (sechs Wege, jeder wiegt $0{,}6^{2}\cdot 0{,}4^{4}$).
+
+Beschreibe zu jedem Term das Brett dahinter: Wie viele Reihen? Welches $p$? Welches Fach? Wie viele Wege f\"uhren dorthin?
+
+\begin{tabular}{ll}
+a) $4\cdot 0{,}8^{3}\cdot 0{,}2$ & \quad $n=\luecke[1.2cm]$\quad $p=\luecke[1.2cm]$\quad Fach \luecke[1.2cm]\quad \luecke[1.2cm] Wege\\[0.4em]
+b) $10\cdot 0{,}25^{2}\cdot 0{,}75^{3}$ & \quad $n=\luecke[1.2cm]$\quad $p=\luecke[1.2cm]$\quad Fach \luecke[1.2cm]\quad \luecke[1.2cm] Wege\\[0.4em]
+c) $0{,}9^{4}$ (Vorsicht, hier fehlt der Vorfaktor! Was bedeutet das?) & \quad $n=\luecke[1.2cm]$\quad $p=\luecke[1.2cm]$\quad Fach \luecke[1.2cm]\quad \luecke[1.2cm] Wege\\[0.4em]
+d) $4\cdot 0{,}2^{3}\cdot 0{,}8$ (Vorsicht, Falle: Welcher Anteil ist hier $p$?) & \quad $n=\luecke[1.2cm]$\quad $p=\luecke[1.2cm]$\quad Fach \luecke[1.2cm]\quad \luecke[1.2cm] Wege\\
+\end{tabular}
+
+\aufgabe{Aufgabe 7: F\"acher benennen (noch ohne Rechnen)}
+Ein Brett mit f\"unf Reihen ($n=5$). Schreibe jeweils nur auf, welche F\"acher gemeint sind. Es wird noch nicht gerechnet!
+
+a) \glqq mindestens 3 Treffer\grqq: \quad Fach \luecke[1.2cm], Fach \luecke[1.2cm] und Fach \luecke[1.2cm]
+
+b) \glqq h\"ochstens 2 Treffer\grqq: \quad Fach \luecke[1.2cm], Fach \luecke[1.2cm] und Fach \luecke[1.2cm]
+
+c) \glqq genau 1 Treffer\grqq: \quad Fach \luecke[1.2cm]
+
+d) F\"ur \glqq mindestens 1 Treffer\grqq{} m\"usste man die F\"acher 1, 2, 3, 4 und 5 zusammenrechnen. Welches einzelne Fach bleibt stattdessen \"ubrig, wenn man den Umweg \"ubers Gegenteil geht (\glqq kein Treffer\grqq)? \quad \luecke[1.6cm]
+
+\aufgabe{Aufgabe 8 (Zusatz, freiwillig): Ein Mini-Sprung in den Alltag}
+\glqq W\"urfel f\"unfmal. Treffer hei\ss t: eine Sechs gew\"urfelt.\grqq{} Beschreibe nur das Brett dahinter ($n$, $p$, und welches Fach zu \glqq genau zwei Sechsen\grqq{} geh\"ort). Du musst nicht rechnen.
+
+\end{document}
