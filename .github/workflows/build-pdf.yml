@@ -33,7 +33,7 @@ jobs:
           done < <(find . -path ./.github -prune -o -name '*.tex' -print0)
           exit $status
       - name: Hilfsdateien aufraeumen
-        run: find . -path ./.github -prune -o \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '*.fls' -o -name '*.fdb_latexmk' \) -print -delete
+        run: find . -type f -not -path './.github/*' \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '*.fls' -o -name '*.fdb_latexmk' \) -delete
       - name: PDFs committen
         run: |
           git config user.name "github-actions[bot]"
