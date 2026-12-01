@@ -3,7 +3,7 @@ name: LaTeX-PDF bauen
 on:
   push:
     branches: [main]
-    paths: ['**/*.tex']
+    paths: ['**/*.tex', '.github/workflows/build-pdf.yml']
 
 permissions:
   contents: write
@@ -11,18 +11,27 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: TeX Live installieren
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-lang-german latexmk
+          sudo apt-get update -o Acquire::Retries=3 || sudo apt-get update
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 \
+            texlive-latex-recommended texlive-latex-extra texlive-lang-german latexmk
       - name: Alle LaTeX-Quellen kompilieren
         run: |
-          find . -path ./.github -prune -o -name '*.tex' -print0 | while IFS= read -r -d '' f; do
-            echo "Kompiliere $f"
-            ( cd "$(dirname "$f")" && latexmk -pdf -interaction=nonstopmode -halt-on-error "$(basename "$f")" )
-          done
+          status=0
+          while IFS= read -r -d '' f; do
+            echo "=== Kompiliere: $f ==="
+            ( cd "$(dirname "$f")" && latexmk -pdf -interaction=nonstopmode -halt-on-error "$(basename "$f")" ) || {
+              status=1
+              log="${f%.tex}.log"
+              echo "=== FEHLER in $f, letzte Zeilen aus dem Log: ==="
+              [ -f "$log" ] && tail -n 60 "$log" || true
+            }
+          done < <(find . -path ./.github -prune -o -name '*.tex' -print0)
+          exit $status
       - name: Hilfsdateien aufraeumen
         run: find . -path ./.github -prune -o \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '*.fls' -o -name '*.fdb_latexmk' \) -print -delete
       - name: PDFs committen
