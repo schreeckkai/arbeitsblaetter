@@ -1,0 +1,96 @@
+% Arbeitsblatt 2: Bernoulli-Ketten in Sachkontexten (vor der Binomialverteilung, Q3.2)
+% Kompiliert mit pdflatex (Overleaf: Standardcompiler).
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.1cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\newcommand{\luecke}[1][2.0cm]{\rule[-3pt]{#1}{0.5pt}}
+\newcommand{\aufgabe}[1]{\vspace{1.5em}\noindent\textbf{#1}\par\vspace{0.35em}}
+\setlength{\parindent}{0pt}
+\linespread{1.15}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Vom Brett in den Alltag: Bernoulli-Ketten in Sachkontexten}\\[0.3em]
+  {\small Arbeitsblatt 2 \(\cdot\) Bernoulli-Ketten (Q3.2)}
+\end{center}
+
+\vspace{0.4em}
+\noindent\rule{\linewidth}{0.6pt}\\[0.5em]
+Name: \luecke[4.5cm] \hspace{2.5em} Datum: \luecke[3.5cm]
+\vspace{0.3em}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Merkkasten}\\[0.2em]
+$\cdot$ \textbf{Bernoulli-Kette:} Dasselbe Zufallsexperiment wird $n$-mal wiederholt. Drei Bedingungen: genau zwei Ausg\"ange (Treffer / Niete), in jedem Durchgang die gleiche Trefferwahrscheinlichkeit $p$, alle Durchg\"ange unabh\"angig voneinander.\\
+$\cdot$ \textbf{Formel von Bernoulli:} \quad $P(X=k)=\binom{n}{k}\cdot p^{k}\cdot(1-p)^{n-k}$\\
+$\cdot$ \textbf{Am Brett:} $n$ Reihen, das Fach $k$ z\"ahlt die Treffer. \glqq Genau $k$\grqq{} ist \emph{ein} Fach. \glqq Mindestens $k$\grqq{} und \glqq h\"ochstens $k$\grqq{} sind \emph{mehrere} F\"acher.\\
+$\cdot$ GTR: $\binom{n}{k}$ hei\ss t dort \texttt{nCr} (zum Beispiel \texttt{6 nCr 4} $=15$).}}
+
+\aufgabe{Aufgabe 1: Sechs Ampeln auf dem Schulweg (Modell aufstellen)}
+Du kommst auf dem Schulweg an sechs Ampeln vorbei. Immer wenn du ankommst, ist jede Ampel mit Wahrscheinlichkeit 0{,}6 gr\"un. $X$ z\"ahlt die gr\"unen Ampeln.
+
+a) Pr\"ufe die drei Bedingungen der Bernoulli-Kette ab. Welche Annahme \"uber Ampeln im echten Stra\ss enverkehr ist am ehesten fraglich? (Denk an die Taktung.)
+
+b) Beschreibe das Brett dahinter: Wie viele Reihen hat es? Mit welchem Anteil knickt die Kugel nach rechts? Welche F\"acher gibt es?
+
+c) Vervollst\"andige die Rechnung f\"ur \glqq genau vier gr\"une Ampeln\grqq{} (erst \texttt{6 nCr 4}):
+\quad $P(X=4)=\luecke[1.2cm]\cdot 0{,}6^{4}\cdot 0{,}4^{2}\approx\luecke[1.4cm]$
+
+\aufgabe{Aufgabe 2: Lenas Freiw\"urfe (Randf\"acher, unsymmetrisch)}
+Lena verwandelt jeden Freiwurf mit Wahrscheinlichkeit 0{,}75. Heute wirft sie sechs Freiw\"urfe. $X$ z\"ahlt die Treffer.
+
+a) Vervollst\"andige: \quad $P(X=6)=0{,}75^{6}\approx\luecke[1.4cm]$ \quad Erkl\"are, warum hier kein Binomialkoeffizient davor steht.
+
+b) Vervollst\"andige: \quad $P(X=0)=\luecke[1.2cm]^{6}\approx\luecke[1.4cm]$
+
+c) Auf dem M\"unz-Brett aus Arbeitsblatt 1 waren die beiden Randf\"acher gleich schwer. Hier sind sie es deutlich nicht. Erkl\"are mit einem Blick auf $p$, warum.
+
+\aufgabe{Aufgabe 3: W\"urfeln (vom Beschreiben zum Rechnen)}
+\glqq W\"urfel achtmal. Treffer hei\ss t: eine Sechs gew\"urfelt.\grqq{} (Dieses Brett hast du auf Arbeitsblatt 1, Aufgabe 8, schon beschrieben.)
+
+a) Notiere kurz: \quad $n=\luecke[1.2cm]$, \quad $p=\luecke[1.4cm]$, \quad m\"ogliche F\"acher: \luecke[2.4cm]
+
+b) Vervollst\"andige: \quad $P(X=2)=\luecke[1.2cm]\cdot\left(\tfrac{1}{6}\right)^{2}\cdot\left(\tfrac{5}{6}\right)^{6}\approx\luecke[1.4cm]$
+
+c) Welches Fach ist auf diesem Brett am vollsten: Fach 0, Fach 1 oder Fach 2? Entscheide ohne Rechnung und begr\"unde in Worten.
+
+\aufgabe{Aufgabe 4: Freikicks (Term-Leserei: Was wurde hier berechnet?)}
+Nico trainiert Freikicks. Er verwandelt jeden Freikick mit Wahrscheinlichkeit 0{,}3 und schie\ss t zehn. $X$ z\"ahlt die verwandelten Freikicks.
+
+Vier Terme wurden notiert, f\"unf Ereignisse beschrieben. Ordne zu: Schreibe die passende Termnummer vor jede Beschreibung. Eine Beschreibung passt zu keinem Term!
+
+T1: $\binom{10}{3}\cdot 0{,}3^{3}\cdot 0{,}7^{7}$ \qquad T2: $0{,}3^{10}$
+
+T3: $1-0{,}7^{10}$ \qquad T4: $\binom{10}{8}\cdot 0{,}3^{8}\cdot 0{,}7^{2}$
+
+\luecke[1.0cm] A) Nico verwandelt alle zehn Freikicks.
+
+\luecke[1.0cm] B) Nico verwandelt genau drei Freikicks.
+
+\luecke[1.0cm] C) Nico verwandelt mindestens einen Freikick.
+
+\luecke[1.0cm] D) Nico verwandelt genau acht Freikicks.
+
+\luecke[1.0cm] E) Nico verwandelt h\"ochstens drei Freikicks.
+
+b) Erkl\"are f\"ur T3, welche F\"acher der Term wirklich zusammenfasst und \"uber welches Fach er daf\"ur den Umweg nimmt.
+
+\aufgabe{Aufgabe 5: Dosenpyramide am Schulfest (das Gegenereignis)}
+Du darfst f\"unfmal auf eine Dosenpyramide werfen. Jeder Wurf trifft mit Wahrscheinlichkeit 0{,}2.
+
+a) \glqq Mindestens ein Treffer\grqq{} sind zu viele F\"acher zum Addieren. Vervollst\"andige den Umweg \"ubers Gegenteil:
+\quad $P(X\ge 1)=1-P(X=\luecke[1.2cm])=1-0{,}8^{5}\approx\luecke[1.4cm]$
+
+b) Paul sagt: \glqq F\"unf W\"urfe mit je 20 \% \dots das sind zusammen 100 \%, mindestens ein Treffer ist sicher!\grqq{} Erkl\"are den Fehler und gib an, wie gro\ss{} die Wahrscheinlichkeit wirklich ist.
+
+\aufgabe{Aufgabe 6 (Zusatz, freiwillig): Ausblick auf die n\"achste Stunde}
+Wirf noch einmal einen Blick auf Beschreibung E aus Aufgabe 4 (\glqq h\"ochstens drei\grqq). Erkl\"are, warum daf\"ur keine einzige Zeile Bernoulli-Formel reicht: Wie viele F\"acher m\"usstest du addieren, und welche? Genau dieses Addieren wird der GTR in der n\"achsten Stunde f\"ur dich \"ubernehmen.
+
+\end{document}
