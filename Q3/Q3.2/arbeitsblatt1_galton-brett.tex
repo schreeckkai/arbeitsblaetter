@@ -32,7 +32,7 @@ $\cdot$ Das Galton-Brett hat $n$ Reihen. An jedem Nagel f\"allt die Kugel mit An
 $\cdot$ Die Kugel landet in einem \emph{Fach}. Das Fach $k$ z\"ahlt die Treffer. $X$ = Anzahl der Treffer.\\
 $\cdot$ \textbf{Formel von Bernoulli:} \quad $P(X=k)=\binom{n}{k}\cdot p^{k}\cdot(1-p)^{n-k}$\\
 \phantom{$\cdot$} Der Binomialkoeffizient $\binom{n}{k}$ \emph{z\"ahlt} die Wege ins Fach $k$, der Rest $p^{k}\cdot(1-p)^{n-k}$ ist das \emph{Gewicht} eines einzelnen Pfades.\\
-$\cdot$ GTR: $\binom{n}{k}$ hei\ss t dort \texttt{nCr k} (zum Beispiel \texttt{4 nCr 2}).}}
+$\cdot$ WTR: $\binom{n}{k}$ hei\ss t dort \texttt{nCr k} (zum Beispiel \texttt{4 nCr 2}).}}
 
 \aufgabe{Aufgabe 1: Das Brett ablesen}
 Ein Galton-Brett hat vier Reihen. An jedem Nagel f\"allt die Kugel mit Wahrscheinlichkeit 0,7 nach rechts und mit Wahrscheinlichkeit 0,3 nach links.
@@ -80,7 +80,7 @@ Ein symmetrisches Brett mit sechs Reihen ($p=0{,}5$). Gesucht: Fach 2.
 a) Ein Pfad ist SSNNNN. Notiere noch zwei weitere Pfade nach Fach 2:\\
 SSNNNN, \quad \luecke[2.2cm], \quad \luecke[2.2cm]
 
-b) Alle Pfade aufschreiben wird lang. Der GTR z\"ahlt schneller: \quad \texttt{6 nCr 2} $=\luecke[1.4cm]$
+b) Alle Pfade aufschreiben wird lang. Der WTR z\"ahlt schneller: \quad \texttt{6 nCr 2} $=\luecke[1.4cm]$
 
 c) Vervollst\"andige: \quad $P(X=2)=\luecke[1.4cm]\cdot 0{,}5^{6}=15/64\approx\luecke[1.4cm]$
 
@@ -89,7 +89,7 @@ d) Erkl\"are in einem Satz, warum f\"ur dieses Brett niemand mehr alle Pfade auf
 \aufgabe{Aufgabe 6: R\"uckw\"arts: Welches Brett steckt hinter dem Term?}
 \textbf{Beispiel:} $6\cdot 0{,}6^{2}\cdot 0{,}4^{4}$ geh\"ort zu einem Brett mit $n=6$, $p=0{,}6$, Fach 2 (sechs Wege, jeder wiegt $0{,}6^{2}\cdot 0{,}4^{4}$).
 
-Beschreibe zu jedem Term das Brett dahinter: Wie viele Reihen? Welches $p$? Welches Fach? Wie viele Wege f\"uhren dorthin?
+Beschreibe zu jedem Term das Brett Dahinter: Wie viele Reihen? Welches $p$? Welches Fach? Wie viele Wege f\"uhren dorthin?
 
 \begin{tabular}{@{}p{5.8cm}@{\hspace{0.8cm}}p{9.4cm}@{}}
 a) $4\cdot 0{,}8^{3}\cdot 0{,}2$ & $n=\luecke[1.1cm]$\hspace{0.6em}$p=\luecke[1.1cm]$\hspace{0.6em}Fach \luecke[1.1cm]\hspace{0.6em}\luecke[1.1cm] Wege\\[0.6em]
@@ -111,5 +111,47 @@ d) F\"ur \glqq mindestens 1 Treffer\grqq{} m\"usste man die F\"acher 1, 2, 3, 4 
 
 \aufgabe{Aufgabe 8 (Zusatz, freiwillig): Ein Mini-Sprung in den Alltag}
 \glqq W\"urfel f\"unfmal. Treffer hei\ss t: eine Sechs gew\"urfelt.\grqq{} Beschreibe nur das Brett dahinter ($n$, $p$, und welches Fach zu \glqq genau zwei Sechsen\grqq{} geh\"ort). Du musst nicht rechnen.
+
+
+\newpage
+\section*{Musterlösung (zur Selbstkontrolle)}
+\noindent\emph{Hinweis: Erst selbst rechnen, dann hier kontrollieren.}
+
+\aufgabe{Zu Aufgabe 1: Das Brett ablesen}
+$n=4$, $p=0{,}7$. $X$ zählt die Treffer (Rechts-Fälle). Fächer: 0, 1, 2, 3, 4, insgesamt 5 Fächer.
+
+\aufgabe{Zu Aufgabe 2: Pfade zählen am Münz-Brett}
+a) SNNS, NSSN, NSNS, NNSS (alle Anordnungen von zweimal S und zweimal N).\\
+b) $0{,}5^{4}=0{,}0625$.\\
+c) $P(X=2)=6\cdot 0{,}0625=6/16=0{,}375$.
+
+\aufgabe{Zu Aufgabe 3: Die Randfächer}
+a) $P(X=0)=1\cdot 0{,}5^{4}=0{,}0625$.\\
+b) Pfad SSSS; $P(X=4)=0{,}0625$.\\
+c) Beide Werte sind gleich, weil $p=0{,}5$ ist: Das Brett ist symmetrisch, die Randfächer liegen spiegelbildlich.
+
+\aufgabe{Zu Aufgabe 4: $p$ ändern}
+Wege ins Fach 2: 6 (unverändert). Gewicht eines Pfades: $0{,}7^{2}\cdot 0{,}3^{2}=0{,}0441$.\\
+$P(X=2)=6\cdot 0{,}0441=0{,}2646\approx 0{,}265$.\\
+Merksatz: Das Zählen der Wege hängt nur von $n$ und $k$ ab, nicht von $p$. Beim $p$-Wechsel bleibt der Vorfaktor (Binomialkoeffizient) gleich, nur die Gewichte drehen sich mit.
+
+\aufgabe{Zu Aufgabe 5: $n$ ändern}
+a) Zum Beispiel SNSNNN, SNNSNN (jede Anordnung mit zweimal S und viermal N).\\
+b) \texttt{6 nCr 2} $=15$.\\
+c) $P(X=2)=15\cdot 0{,}5^{6}=15/64\approx 0{,}234$.\\
+d) 15 Pfade einzeln aufzuschreiben ist fehleranfällig und zeitraubend; \texttt{nCr} liefert die Anzahl sofort.
+
+\aufgabe{Zu Aufgabe 6: Rückwärts}
+a) $n=4$, $p=0{,}8$, Fach 3, 4 Wege.\\
+b) $n=5$, $p=0{,}25$, Fach 2, 10 Wege.\\
+c) $n=4$, $p=0{,}9$, Fach 4, 1 Weg (SSSS). Das rechte Randfach hat immer genau einen Pfad, der Vorfaktor $\binom{4}{4}=1$ fällt weg. $P=0{,}9^{4}=0{,}6561$.\\
+d) $n=4$, $p=0{,}2$, Fach 1, 4 Wege. Falle: $p$ ist der kleine Anteil $0{,}2$, nicht $0{,}8$.
+
+\aufgabe{Zu Aufgabe 7: Fächer benennen}
+a) Fächer 3, 4, 5. \quad b) Fächer 0, 1, 2. \quad c) Fach 1. \quad d) Fach 0 bleibt übrig (\glqq mindestens 1 Treffer\grqq{} ist das Gegenteil von \glqq kein Treffer\grqq).
+
+\aufgabe{Zu Aufgabe 8: Mini-Sprung in den Alltag}
+$n=5$, $p=\tfrac{1}{6}$, \glqq genau zwei Sechsen\grqq{} ist Fach 2.\\
+(Wer mag: $P(X=2)=10\cdot\left(\tfrac{1}{6}\right)^{2}\cdot\left(\tfrac{5}{6}\right)^{3}\approx 0{,}161$.)
 
 \end{document}

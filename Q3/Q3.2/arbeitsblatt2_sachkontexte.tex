@@ -31,14 +31,14 @@ Name: \luecke[4.5cm] \hspace{2.5em} Datum: \luecke[3.5cm]
 $\cdot$ \textbf{Bernoulli-Kette:} Dasselbe Zufallsexperiment wird $n$-mal wiederholt. Drei Bedingungen: genau zwei Ausg\"ange (Treffer / Niete), in jedem Durchgang die gleiche Trefferwahrscheinlichkeit $p$, alle Durchg\"ange unabh\"angig voneinander.\\
 $\cdot$ \textbf{Formel von Bernoulli:} \quad $P(X=k)=\binom{n}{k}\cdot p^{k}\cdot(1-p)^{n-k}$\\
 $\cdot$ \textbf{Am Brett:} $n$ Reihen, das Fach $k$ z\"ahlt die Treffer. \glqq Genau $k$\grqq{} ist \emph{ein} Fach. \glqq Mindestens $k$\grqq{} und \glqq h\"ochstens $k$\grqq{} sind \emph{mehrere} F\"acher.\\
-$\cdot$ GTR: $\binom{n}{k}$ hei\ss t dort \texttt{nCr} (zum Beispiel \texttt{6 nCr 4} $=15$).}}
+$\cdot$ WTR: $\binom{n}{k}$ hei\ss t dort \texttt{nCr} (zum Beispiel \texttt{6 nCr 4} $=15$).}}
 
 \aufgabe{Aufgabe 1: Sechs Ampeln auf dem Schulweg (Modell aufstellen)}
 Du kommst auf dem Schulweg an sechs Ampeln vorbei. Immer wenn du ankommst, ist jede Ampel mit Wahrscheinlichkeit 0{,}6 gr\"un. $X$ z\"ahlt die gr\"unen Ampeln.
 
 a) Pr\"ufe die drei Bedingungen der Bernoulli-Kette ab. Welche Annahme \"uber Ampeln im echten Stra\ss enverkehr ist am ehesten fraglich? (Denk an die Taktung.)
 
-b) Beschreibe das Brett dahinter: Wie viele Reihen hat es? Mit welchem Anteil knickt die Kugel nach rechts? Welche F\"acher gibt es?
+b) Beschreibe das Brett Dahinter: Wie viele Reihen hat es? Mit welchem Anteil knickt die Kugel nach rechts? Welche F\"acher gibt es?
 
 c) Vervollst\"andige die Rechnung f\"ur \glqq genau vier gr\"une Ampeln\grqq{} (erst \texttt{6 nCr 4}):
 \quad $P(X=4)=\luecke[1.2cm]\cdot 0{,}6^{4}\cdot 0{,}4^{2}\approx\luecke[1.4cm]$
@@ -91,6 +91,37 @@ a) \glqq Mindestens ein Treffer\grqq{} sind zu viele F\"acher zum Addieren. Verv
 b) Paul sagt: \glqq F\"unf W\"urfe mit je 20 \% \dots das sind zusammen 100 \%, mindestens ein Treffer ist sicher!\grqq{} Erkl\"are den Fehler und gib an, wie gro\ss{} die Wahrscheinlichkeit wirklich ist.
 
 \aufgabe{Aufgabe 6 (Zusatz, freiwillig): Ausblick auf die n\"achste Stunde}
-Wirf noch einmal einen Blick auf Beschreibung E aus Aufgabe 4 (\glqq h\"ochstens drei\grqq). Erkl\"are, warum daf\"ur keine einzige Zeile Bernoulli-Formel reicht: Wie viele F\"acher m\"usstest du addieren, und welche? Genau dieses Addieren wird der GTR in der n\"achsten Stunde f\"ur dich \"ubernehmen.
+Wirf noch einmal einen Blick auf Beschreibung E aus Aufgabe 4 (\glqq h\"ochstens drei\grqq). Erkl\"are, warum daf\"ur keine einzige Zeile Bernoulli-Formel reicht: Wie viele F\"acher m\"usstest du addieren, und welche? Genau dieses Addieren wird der WTR in der n\"achsten Stunde f\"ur dich \"ubernehmen.
+
+
+\newpage
+\section*{Musterlösung (zur Selbstkontrolle)}
+\noindent\emph{Hinweis: Erst selbst rechnen, dann hier kontrollieren.}
+
+\aufgabe{Zu Aufgabe 1: Sechs Ampeln}
+a) Zwei Ausgänge pro Ampel (grün / nicht grün), konstantes $p=0{,}6$, Unabhängigkeit der Ampeln. Am fraglichsten ist die Unabhängigkeit: Ampeln sind getaktet (grüne Welle). Das Modell taugt, wenn die Ankunftszeiten zufällig über den Tag verteilt sind.\\
+b) 6 Reihen; die Kugel knickt mit Anteil $0{,}6$ nach rechts (grün), mit $0{,}4$ nach links; Fächer 0 bis 6.\\
+c) \texttt{6 nCr 4} $=15$. \quad $P(X=4)=15\cdot 0{,}6^{4}\cdot 0{,}4^{2}\approx 0{,}311$.
+
+\aufgabe{Zu Aufgabe 2: Lenas Freiwürfe}
+a) $P(X=6)=0{,}75^{6}\approx 0{,}178$. Kein Binomialkoeffizient davor, weil $\binom{6}{6}=1$: Genau ein Pfad führt ins Fach 6 (überall Treffer).\\
+b) $P(X=0)=0{,}25^{6}\approx 0{,}00024$.\\
+c) Münz-Brett: $p=0{,}5$, beide Randfächer wiegen gleich viel ($0{,}5^{6}$). Hier $p=0{,}75$: rechtes Randfach $0{,}75^{6}$, linkes $0{,}25^{6}$, also Faktor $3^{6}=729$ zugunsten des Treffer-Randfachs.
+
+\aufgabe{Zu Aufgabe 3: Würfeln}
+a) $n=8$, $p=\tfrac{1}{6}$, Fächer 0 bis 8.\\
+b) \texttt{8 nCr 2} $=28$. \quad $P(X=2)=28\cdot\left(\tfrac{1}{6}\right)^{2}\cdot\left(\tfrac{5}{6}\right)^{6}\approx 0{,}26$.\\
+c) Fach 1. (Kontrolle: Fach 0 $\approx 0{,}233$, Fach 1 $\approx 0{,}372$, Fach 2 $\approx 0{,}260$.)
+
+\aufgabe{Zu Aufgabe 4: Freikicks (Zuordnung)}
+A $\to$ T2, \quad B $\to$ T1, \quad C $\to$ T3, \quad D $\to$ T4, \quad E $\to$ passt zu keinem Term.\\
+b) T3 $=1-0{,}7^{10}$ nimmt den Umweg über Fach 0 (\glqq kein Treffer\grqq, Gewicht $0{,}7^{10}\approx 0{,}028$) und fasst die Fächer 1 bis 10 zusammen, also \glqq mindestens ein Treffer\grqq{} mit $P\approx 0{,}972$.
+
+\aufgabe{Zu Aufgabe 5: Dosenpyramide}
+a) $P(X\ge 1)=1-P(X=0)=1-0{,}8^{5}\approx 0{,}672$.\\
+b) Paul addiert Wahrscheinlichkeiten überlappender Ereignisse (mehrere Treffer wären mehrfach gezählt). Richtig: $P(X\ge 1)\approx 0{,}672$; in rund einem Drittel der Fälle ($0{,}8^{5}\approx 0{,}328$) sitzt kein einziger Wurf.
+
+\aufgabe{Zu Aufgabe 6: Ausblick}
+\glqq Höchstens drei\grqq{} sind die Fächer 0, 1, 2 und 3: vier einzelne Bernoulli-Zeilen, die addiert werden müssen, die Formel liefert immer nur ein Fach. Dieses Addieren übernimmt nächste Stunde der WTR (kumulierte Binomialverteilung).
 
 \end{document}
